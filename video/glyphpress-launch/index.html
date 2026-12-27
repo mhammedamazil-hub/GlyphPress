@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GlyphPress — Launch</title>
+<style>
+  @font-face { font-family: "Fraunces Black"; src: url("assets/Fraunces-Black.ttf") format("truetype"); font-weight: 900; font-style: normal; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/SpaceGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/SpaceGrotesk-Regular.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+  @font-face { font-family: "Inter"; src: url("assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+  @font-face { font-family: "Inter"; src: url("assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141416; }
+
+  body {
+    font-family: "Inter", sans-serif;
+    color: #f4f1ea;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #141416;
+  }
+
+  /* constant ground */
+  #bg-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(244,241,234,0.028) 0 1px, transparent 1px 130px),
+      repeating-linear-gradient(90deg, rgba(244,241,234,0.028) 0 1px, transparent 1px 130px);
+  }
+  #bg-vignette {
+    position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 95% 90% at 50% 46%, transparent 52%, rgba(0,0,0,0.55) 100%);
+  }
+
+  .clip { position: absolute; inset: 0; z-index: 2; }
+
+  .eyebrow {
+    font-family: "Space Grotesk";
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.42em;
+    color: #a39e94;
+    text-transform: uppercase;
+  }
+
+  /* ---------- scene 1: hook ---------- */
+  #hook-page-clip .clip-wrap { position: absolute; left: 150px; top: 96px; height: 888px; display: block; }
+  #hook-page-img {
+    display: block; width: auto; height: 880px;
+    border-radius: 6px;
+    box-shadow: 0 34px 80px -20px rgba(0,0,0,0.62), 0 0 0 1px rgba(244,241,234,0.14);
+  }
+  #hook-line-clip .headline {
+    position: absolute; left: 880px; top: 340px; width: 960px;
+    font-family: "Fraunces Black", serif;
+    font-weight: 900; font-size: 96px; line-height: 1.04; letter-spacing: -0.015em;
+  }
+  #hook-line-clip .headline em { font-style: normal; color: #ff5a36; }
+  #hook-line-clip .sub {
+    margin-top: 34px; width: 620px;
+    font-family: "Inter"; font-weight: 400; font-size: 27px; line-height: 1.45; color: #a39e94;
+  }
+
+  /* ---------- scene 2: tension ---------- */
+  #tension-clip .eyebrow { position: absolute; top: 258px; left: 0; right: 0; text-align: center; }
+  #tension-clip .pains {
+    position: absolute; left: 50%; top: 406px; transform: translateX(-50%);
+    width: fit-content; list-style: none; text-align: left;
+  }
+  #tension-clip .pains li {
+    position: relative; display: inline-block; width: auto;
+    padding: 24px 0 24px 40px;
+    font-family: "Space Grotesk"; font-weight: 500; font-size: 46px; letter-spacing: -0.01em;
+  }
+  #tension-clip .pains li .strike {
+    position: absolute; left: 40px; top: 50%; height: 3px; width: calc(100% - 40px);
+    background: #ff5a36; transform-origin: left center; transform: scaleX(0);
+    border-radius: 2px;
+  }
+  #tension-clip .pains li .n {
+    position: absolute; left: -46px; top: 26px;
+    font-family: "Space Grotesk"; font-weight: 700; font-size: 20px; letter-spacing: 0.12em; color: #6f6a62;
+  }
+
+  /* ---------- scene 3: reveal ---------- */
+  #reveal-clip .mark {
+    position: absolute; top: 348px; left: 0; right: 0; text-align: center;
+    font-family: "Fraunces Black", serif; font-weight: 900;
+    font-size: 176px; letter-spacing: -0.02em; line-height: 1.0;
+  }
+  #reveal-clip .mark em { font-style: normal; color: #ff5a36; }
+  #reveal-clip .eyebrow { position: absolute; top: 262px; left: 0; right: 0; text-align: center; }
+  #reveal-underline {
+    position: absolute; top: 572px; left: 50%; width: 620px; height: 6px; border-radius: 3px;
+    background: #ff5a36; transform-origin: center; transform: scaleX(0); margin-left: -310px;
+  }
+  #reveal-badge {
+    position: absolute; top: 664px; left: 0; right: 0; text-align: center;
+    font-family: "Space Grotesk"; font-weight: 700; font-size: 27px; letter-spacing: 0.22em; color: #c9c3b8;
+  }
+  #reveal-badge .sep { color: #ff5a36; margin: 0 18px; }
+
+  /* ---------- scene 4: proof ---------- */
+  #proof-head-clip .eyebrow { position: absolute; top: 132px; left: 390px; }
+  #proof-head-clip .sub {
+    position: absolute; top: 182px; left: 390px; width: 1150px;
+    font-family: "Inter"; font-weight: 400; font-size: 26px; color: #a39e94; line-height: 1.4;
+  }
+  #proof-pane-clip .pane {
+    position: absolute; left: 390px; top: 258px; width: 1140px;
+    background: #1d1d21; border: 1px solid #2c2c32; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 40px 90px -24px rgba(0,0,0,0.66);
+  }
+  #proof-pane-clip .pane-chrome {
+    display: flex; align-items: center; gap: 12px;
+    padding: 20px 26px; background: #17171a; border-bottom: 1px solid #2c2c32;
+  }
+  #proof-pane-clip .dots { display: flex; gap: 9px; }
+  #proof-pane-clip .dots i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+  #proof-pane-clip .dots i:nth-child(1) { background: #ff5a36; }
+  #proof-pane-clip .dots i:nth-child(2) { background: #d8d2c6; opacity: 0.35; }
+  #proof-pane-clip .dots i:nth-child(3) { background: #d8d2c6; opacity: 0.18; }
+  #proof-pane-clip .pane-label {
+    margin-left: 14px; font-family: "JetBrains Mono"; font-size: 17px; color: #8f8a82; letter-spacing: 0.06em;
+  }
+  #proof-pane-clip .pane-body { padding: 40px 44px 46px; font-family: "JetBrains Mono"; font-size: 29px; line-height: 1.72; }
+  #pip-line { margin-bottom: 30px; white-space: pre; color: #f4f1ea; }
+  #pip-line .prompt { color: #a39e94; }
+  #pip-line .ch { display: inline-block; opacity: 0; }
+  .ln { white-space: pre; opacity: 0; }
+  .ln .kw { color: #5eead4; }
+  .ln .fn { color: #f4f1ea; }
+  .ln .str { color: #ffb37e; }
+  .ln .num { color: #f2c14e; }
+  .ln .cm { color: #6f6a62; }
+
+  /* ---------- scene 5: payoff ---------- */
+  #payoff-page-clip .clip-wrap { position: absolute; left: 150px; top: 89px; height: 890px; }
+  #payoff-page-img {
+    display: block; width: auto; height: 882px;
+    border-radius: 6px;
+    box-shadow: 0 34px 80px -20px rgba(0,0,0,0.62), 0 0 0 1px rgba(244,241,234,0.14);
+  }
+  #payoff-line-clip .headline {
+    position: absolute; left: 880px; top: 306px; width: 960px;
+    font-family: "Fraunces Black", serif; font-weight: 900; font-size: 84px; line-height: 1.1; letter-spacing: -0.015em;
+  }
+  #payoff-line-clip .headline em { font-style: normal; color: #ff5a36; }
+
+  /* ---------- scene 6: claim ---------- */
+  #claim-clip .headline {
+    position: absolute; left: 0; right: 0; top: 396px; text-align: center;
+    font-family: "Fraunces Black", serif; font-weight: 900; font-size: 92px; line-height: 1.12; letter-spacing: -0.02em;
+  }
+  #claim-clip .headline em { font-style: normal; color: #ff5a36; }
+
+  /* ---------- scene 7: end card ---------- */
+  #end-clip .endcard {
+    position: absolute; left: 0; right: 0; top: 260px; text-align: center;
+  }
+  #end-clip .wordmark {
+    font-family: "Fraunces Black", serif; font-weight: 900;
+    font-size: 104px; letter-spacing: -0.02em; line-height: 1.0;
+  }
+  #end-clip .wordmark .dot { color: #ff5a36; }
+  #end-cmd {
+    display: inline-block; margin-top: 42px; padding: 20px 38px;
+    font-family: "JetBrains Mono"; font-weight: 700; font-size: 38px;
+    background: #1d1d21; border: 1px solid #33333a; border-radius: 12px; color: #f4f1ea;
+  }
+  #end-cmd .prompt { color: #a39e94; font-weight: 400; }
+  #end-cmd .acc { color: #ff5a36; }
+  #end-urls {
+    margin-top: 30px; font-family: "Space Grotesk"; font-weight: 500;
+    font-size: 24px; letter-spacing: 0.06em; color: #c9c3b8; white-space: nowrap;
+  }
+  #end-urls .sep { color: #ff5a36; margin: 0 22px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080" data-fps="30">
+
+  <div id="bg-grid"></div>
+  <div id="bg-vignette"></div>
+
+  <!-- SCENE 1: hook — the finished output, first -->
+  <div class="clip" id="hook-page-clip" data-start="0" data-duration="5" data-track-index="1">
+    <div class="clip-wrap"><img id="hook-page-img" src="assets/page1.png" alt=""></div>
+  </div>
+  <div class="clip" id="hook-line-clip" data-start="0" data-duration="5" data-track-index="2">
+    <div class="headline" id="hook-line">A finished report,<br><em>written in Python.</em></div>
+  </div>
+
+  <!-- SCENE 2: tension — the old way -->
+  <div class="clip" id="tension-clip" data-start="5" data-duration="7" data-track-index="1">
+    <div class="eyebrow" id="pains-eyebrow">The old way</div>
+    <ul class="pains" id="pains-list">
+      <li id="pain-1"><span class="n">01</span>Know the PDF format first.<span class="strike"></span></li>
+      <li id="pain-2"><span class="n">02</span>Hand-place every block.<span class="strike"></span></li>
+      <li id="pain-3"><span class="n">03</span>Change one page — rebuild the file.<span class="strike"></span></li>
+    </ul>
+  </div>
+
+  <!-- SCENE 3: reveal — the tool -->
+  <div class="clip" id="reveal-clip" data-start="12" data-duration="5" data-track-index="1">
+    <div class="eyebrow" id="reveal-eyebrow">Meet</div>
+    <div class="mark" id="reveal-mark">Glyph<em>Press</em><span class="dot-none"></span></div>
+    <div id="reveal-underline"></div>
+    <div id="reveal-badge"><span>Python 3.10+</span><span class="sep">·</span><span>MIT</span><span class="sep">·</span><span>PyPI</span></div>
+  </div>
+
+  <!-- SCENE 4: proof — the real code -->
+  <div class="clip" id="proof-head-clip" data-start="17" data-duration="21" data-track-index="1">
+    <div class="eyebrow" id="proof-eyebrow">It&rsquo;s plain Python</div>
+    <div class="sub" id="proof-sub">No layout engine to learn. No coordinates to defend.</div>
+  </div>
+  <div class="clip" id="proof-pane-clip" data-start="17" data-duration="21" data-track-index="2">
+    <div class="pane" id="code-pane">
+      <div class="pane-chrome">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="pane-label">terminal — quickstart</span>
+      </div>
+      <div class="pane-body">
+        <div id="pip-line"><span class="prompt">$ </span><span class="ch">p</span><span class="ch">i</span><span class="ch">p</span> <span class="ch">i</span><span class="ch">n</span><span class="ch">s</span><span class="ch">t</span><span class="ch">a</span><span class="ch">l</span><span class="ch">l</span> <span class="ch">g</span><span class="ch">l</span><span class="ch">y</span><span class="ch">p</span><span class="ch">h</span><span class="ch">p</span><span class="ch">r</span><span class="ch">e</span><span class="ch">s</span><span class="ch">s</span></div>
+        <pre id="code-block"><span class="ln"><span class="kw">from</span> glyphpress <span class="kw">import</span> Document</span>
+<span class="ln">&#8203;</span>
+<span class="ln"><span class="fn">doc</span> = Document(</span>
+<span class="ln">    <span class="str">"title"</span> = <span class="str">"Annual Report"</span>,</span>
+<span class="ln">    <span class="str">"theme"</span> = <span class="str">"noir"</span>,</span>
+<span class="ln">)</span>
+<span class="ln"><span class="fn">doc</span>.add_heading(<span class="str">"The quarter in brief"</span>)</span>
+<span class="ln"><span class="fn">doc</span>.add_stat(<span class="str">"Revenue"</span>, <span class="str">"₹48.6 cr"</span>, <span class="str">"+18.5%"</span>)</span>
+<span class="ln"><span class="fn">doc</span>.save(<span class="str">"report.pdf"</span>)</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: payoff — the result -->
+  <div class="clip" id="payoff-page-clip" data-start="38" data-duration="12" data-track-index="1">
+    <div class="clip-wrap"><img id="payoff-page-img" src="assets/page2.png" alt=""></div>
+  </div>
+  <div class="clip" id="payoff-line-clip" data-start="38" data-duration="12" data-track-index="2">
+    <div class="headline" id="payoff-line">Charts, KPI cards,<br><em>tables that break.</em></div>
+  </div>
+
+  <!-- SCENE 6: claim — one line -->
+  <div class="clip" id="claim-clip" data-start="50" data-duration="5" data-track-index="1">
+    <div class="headline" id="claim-line">Generate, inspect<br>and edit — <em>in Python.</em></div>
+  </div>
+
+  <!-- SCENE 7: end card -->
+  <div class="clip" id="end-clip" data-start="55" data-duration="5" data-track-index="1">
+    <div class="endcard" id="end-main">
+      <div class="wordmark" id="end-mark">GlyphPress<span class="dot">.</span></div>
+      <div id="end-cmd"><span class="prompt">$</span> pip install <span class="acc">glyphpress</span></div>
+      <div id="end-urls">github.com/mhammedamazil-hub/GlyphPress<span class="sep">·</span>pypi.org/project/glyphpress</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+window.__timelines = window.__timelines || {};
+var tl = gsap.timeline({ paused: true });
+
+var A = "#ff5a36";
+
+// ---------- SCENE 1: hook ----------
+tl.fromTo("#hook-page-img",
+  { y: 0, scale: 1.07 },
+  { y: 0, scale: 1.0, duration: 1.1, ease: "power3.out" }, 0.0);
+tl.to("#hook-page-img", { scale: 1.035, duration: 4.6, ease: "none" }, 1.0);
+tl.to("#hook-page-img", { opacity: 0, duration: 0.45, ease: "none" }, 4.55);
+tl.fromTo("#hook-line",
+  { y: 26 },
+  { y: 0, duration: 0.75, ease: "power3.out" }, 0.0);
+tl.to("#hook-line", { opacity: 0, duration: 0.45, ease: "none" }, 4.55);
+
+// ---------- SCENE 2: tension ----------
+tl.fromTo("#pains-eyebrow",
+  { opacity: 0, y: 20 },
+  { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.25);
+tl.fromTo("#pain-1", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 5.75);
+tl.fromTo("#pain-1 .strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.in" }, 6.35);
+tl.fromTo("#pain-2", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 7.45);
+tl.fromTo("#pain-2 .strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.in" }, 8.05);
+tl.fromTo("#pain-3", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.15);
+tl.fromTo("#pain-3 .strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.in" }, 9.75);
+tl.to(["#pains-eyebrow", "#pains-list li"], { opacity: 0, duration: 0.42, ease: "none" }, 11.55);
+
+// ---------- SCENE 3: reveal ----------
+tl.fromTo("#reveal-eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 12.2);
+tl.fromTo("#reveal-mark", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "back.out(1.55)" }, 12.35);
+tl.fromTo("#reveal-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 12.85);
+tl.fromTo("#reveal-badge", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 13.5);
+tl.to(["#reveal-eyebrow", "#reveal-mark", "#reveal-underline", "#reveal-badge"], { opacity: 0, duration: 0.4, ease: "none" }, 16.55);
+
+// ---------- SCENE 4: proof ----------
+tl.fromTo("#proof-eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 17.1);
+tl.to("#proof-eyebrow", { opacity: 0, duration: 0.4, ease: "none" }, 37.55);
+tl.fromTo("#proof-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 17.3);
+tl.to("#proof-sub", { opacity: 0, duration: 0.4, ease: "none" }, 37.55);
+tl.fromTo("#code-pane", { opacity: 0, y: 48, scale: 0.97 }, { opacity: 1, y: 0, scale: 1.0, duration: 0.75, ease: "power3.out" }, 17.5);
+tl.fromTo("#pip-line .ch", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none", stagger: 0.125 }, 18.5);
+tl.fromTo("#code-block .ln", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.38, ease: "power2.out", stagger: 0.46 }, 22.35);
+tl.to("#code-pane", { opacity: 0, duration: 0.4, ease: "none" }, 37.55);
+
+// ---------- SCENE 5: payoff ----------
+tl.fromTo("#payoff-page-img",
+  { opacity: 0, y: 150, scale: 0.94 },
+  { opacity: 1, y: 0, scale: 1.0, duration: 1.0, ease: "expo.out" }, 38.1);
+tl.to("#payoff-page-img", { scale: 1.05, duration: 10.85, ease: "none" }, 39.1);
+tl.fromTo("#payoff-line",
+  { opacity: 0, y: 28 },
+  { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 38.85);
+tl.to(["#payoff-page-img", "#payoff-line"], { opacity: 0, duration: 0.45, ease: "none" }, 49.45);
+
+// ---------- SCENE 6: claim ----------
+tl.fromTo("#claim-line",
+  { opacity: 0, y: 36 },
+  { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 50.25);
+tl.to("#claim-line", { opacity: 0, duration: 0.5, ease: "none" }, 54.4);
+
+// ---------- SCENE 7: end card ----------
+tl.fromTo("#end-main",
+  { opacity: 0, y: 34 },
+  { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 55.3);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
