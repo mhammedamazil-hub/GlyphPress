@@ -1,0 +1,6 @@
+include LICENSE CHANGELOG.md *.md
+recursive-include tests *.py
+recursive-include examples *.py *.svg *.jpg *.pdf *.json
+recursive-include scripts *.py
+prune examples/output/gallery
+global-exclude __pycache__ *.py[cod]

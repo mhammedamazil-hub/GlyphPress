@@ -1,0 +1,17 @@
+{
+  "title": "Quarterly Update",
+  "template": "modern",
+  "theme": "ocean",
+  "author": "Meridian Tea Company",
+  "blocks": [
+    {"type": "heading", "text": "Quarterly update"},
+    {"type": "paragraph", "text": "Orders rose in every month of the quarter. **March** was the best month since 2022.", "lead": true},
+    {"type": "stat", "label": "Orders", "value": "3,412", "change": "+12%"},
+    {"type": "stat", "label": "Returns", "value": "1.8%", "change": "-0.4 pts", "trend": "up"},
+    {"type": "stat", "label": "Average basket", "value": "₹1,140", "change": "+₹85"},
+    {"type": "line_chart", "title": "Orders per month", "data": {"January": 1040, "February": 1102, "March": 1270}, "area": true},
+    {"type": "heading", "text": "Next steps", "level": 2},
+    {"type": "table", "headers": ["Task", "Owner", "Due"], "rows": [["Print spring catalogue", "Anil", "12 April"], ["Renew courier contract", "Nila", "30 April"]]},
+    {"type": "callout", "kind": "warning", "title": "Decision needed", "text": "The courier contract renews on its own after 30 April."}
+  ]
+}
