@@ -30,13 +30,41 @@ pdf.save("final_report.pdf")
 
 ```bash
 pip install glyphpress                 # core: ReportLab, pypdf, Pillow, fontTools
-pip install "glyphpress[render]"       # page previews
+pip install "glyphpress[render]"       # page previews (needs PDFium, not on Android)
 pip install "glyphpress[crypto]"       # AES passwords
-pip install "glyphpress[ocr]"          # local OCR
+pip install "glyphpress[ocr]"          # local OCR (needs RapidOCR or tesseract)
 pip install "glyphpress[shaping]"      # Devanagari and other scripts that combine letters
 ```
 
-Python 3.10+. Nothing contacts the network at run time.
+Python 3.10+ (3.13 on Termux). Nothing contacts the network at run time.
+
+Pillow is a core dependency, not an optional extra: reportlab — the engine that
+draws every page — imports Pillow at module level, and GlyphPress uses it for
+image loading and embedding. There is deliberately no "Pillow-less mode".
+
+### Termux (Android, ARM64)
+
+There are no Pillow wheels for `aarch64-linux-android`; pip would build it from
+source and fail without JPEG/zlib headers. Install Pillow from Termux first:
+
+```bash
+pkg install python-pillow             # Pillow package built for your Android device
+pip install --upgrade glyphpress
+```
+
+Alternatively, install the build prerequisites and build Pillow yourself:
+
+```bash
+pkg install libjpeg-turbo zlib
+pip install Pillow
+pip install glyphpress
+```
+
+On Android, PDF generation, inspection, editing and images work once Pillow is
+installed. The `render` extra (page previews) does not work: pypdfium2 has no
+Android wheels. OCR works only via the tesseract engine (`pkg install tesseract`,
+then `pip install "glyphpress[ocr]"`); the RapidOCR/onnxruntime path has no
+Android wheels either. See [QUICKSTART.md](QUICKSTART.md) for the everyday API.
 
 ## Documentation
 
@@ -101,6 +129,7 @@ The bundled fonts are subsets of typefaces under the SIL Open Font License 1.1 (
 
 ## Known limits
 
+- **Android / Termux**: Pillow and pypdfium2 have no Android wheels. Install Pillow via `pkg install python-pillow`. Rendering previews and RapidOCR are unavailable; tesseract OCR is the only Android OCR path.
 - PDFs do not store paragraphs. Text replacement works on short passages and never re-wraps a paragraph.
 - Chinese, Japanese and Korean text uses standard, non-embedded PDF fonts unless you register a font.
 - Devanagari and similar scripts need the `shaping` extra and your own font. Arabic is only partly supported (see the generation guide).

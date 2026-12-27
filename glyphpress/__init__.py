@@ -12,15 +12,32 @@
 
 from __future__ import annotations
 
-from .document import Document
-from .errors import (EditError, ElementNotFoundError, GlyphPressError, MissingDependencyError, PasswordError, SpecError,
-                     UnsupportedError)
-from .pdf import PDF, Page
-from .templates import Template, register_template
-from .themes import Theme
-from .typography.fonts import register_font
+__version__ = "0.1.1"
 
-__version__ = "0.1.0"
+_IMPORT_HINTS = {
+    "PIL": "Pillow is missing. GlyphPress requires it (through reportlab and for image support). "
+           "Install it with `pip install Pillow` — on Android Termux use `pkg install python-pillow` instead "
+           "(or `pkg install libjpeg-turbo zlib` and then `pip install Pillow`).",
+    "reportlab": "reportlab is missing. Install it with `pip install reportlab`.",
+    "pypdf": "pypdf is missing. Install it with `pip install pypdf`.",
+    "fontTools": "fonttools is missing. Install it with `pip install fonttools`.",
+}
+
+try:
+    from .document import Document
+    from .pdf import PDF, Page
+    from .templates import Template, register_template
+    from .themes import Theme
+    from .typography.fonts import register_font
+except ModuleNotFoundError as exc:
+    top = (getattr(exc, "name", None) or "").split(".")[0]
+    hint = _IMPORT_HINTS.get(top)
+    if hint is None:
+        raise
+    raise ModuleNotFoundError(f"glyphpress cannot import: {hint}") from None
+
+from .errors import (EditError, ElementNotFoundError, GlyphPressError, MissingDependencyError, PasswordError, SpecError,
+                    UnsupportedError)
 
 
 def templates() -> dict:
