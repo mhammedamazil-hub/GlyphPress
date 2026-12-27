@@ -1,0 +1,1 @@
+Reports used to be hand-drawn. Every table. Every chart. Every cover. GlyphPress changes that. You write plain Python — and it hands you a designed PDF. Covers. Charts. Tables. Block by block. Edit every page. Inspect every block. Change one line. Ship it. Not a layout engine. Just Python that feels like a design tool. pip install glyphpress.
