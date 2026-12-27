@@ -122,4 +122,4 @@ python -m twine check dist/*
 Tested on Python 3.10 to 3.14, and with the oldest dependency versions listed in `pyproject.toml`.
 
 Published under the name `glyphpress` on PyPI. Releases are built and uploaded by the
-`Publish to PyPI` GitHub Actions workflow on every pushed `v*` tag.
+`Release to PyPI` GitHub Actions workflow on every pushed `v*` tag.
