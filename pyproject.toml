@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glyphpress"
+version = "0.1.0"
+description = "Generate, inspect and edit PDF documents with an API that small AI models can use."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT AND OFL-1.1 AND Bitstream-Vera"
+license-files = ["LICENSE", "glyphpress/assets/fonts/FONT_LICENSES.txt"]
+authors = [{ name = "GlyphPress contributors" }]
+keywords = ["pdf", "pdf-generation", "pdf-editing", "layout", "typography", "ai", "llm", "json"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Office/Business",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = [
+    "reportlab>=4.2",
+    "pypdf>=5.0",
+    "Pillow>=10.0",
+    "fonttools>=4.43",
+]
+
+[project.optional-dependencies]
+render = ["pypdfium2>=4.30"]
+crypto = ["cryptography>=42"]
+ocr = ["rapidocr>=3.0", "onnxruntime>=1.17", "pypdfium2>=4.30"]
+shaping = ["uharfbuzz>=0.39", "reportlab>=4.4"]
+all = ["pypdfium2>=4.30", "cryptography>=42"]
+dev = ["pytest>=8", "build>=1.2", "twine>=5", "pypdfium2>=4.30", "cryptography>=42"]
+
+[project.scripts]
+glyphpress = "glyphpress.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["glyphpress*"]
+
+[tool.setuptools.package-data]
+glyphpress = ["assets/fonts/*.ttf", "assets/fonts/FONT_LICENSES.txt", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
