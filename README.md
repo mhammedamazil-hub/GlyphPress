@@ -61,10 +61,13 @@ pip install glyphpress
 ```
 
 On Android, PDF generation, inspection, editing and images work once Pillow is
-installed. The `render` extra (page previews) does not work: pypdfium2 has no
-Android wheels. OCR works only via the tesseract engine (`pkg install tesseract`,
-then `pip install "glyphpress[ocr]"`); the RapidOCR/onnxruntime path has no
-Android wheels either. See [QUICKSTART.md](QUICKSTART.md) for the everyday API.
+installed — reportlab, pypdf and fonttools ship pure-Python wheels that install
+fine from PyPI. The `render` extra (page previews) and the RapidOCR/onnxruntime
+path have no Android wheels. OCR is possible only via tesseract (`pkg install
+tesseract`); on a single-image scan page it works with nothing but Pillow and the
+tesseract binary — `pip install "glyphpress[ocr]"` is not needed there (and would
+fail, since the extra installs pypdfium2). See [QUICKSTART.md](QUICKSTART.md) for
+the everyday API.
 
 ## Documentation
 
